@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Para ti ❤</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❤️</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Dancing+Script:wght@500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="locked">
+
+  <!-- Fondo de corazones flotando -->
+  <canvas id="hearts" aria-hidden="true"></canvas>
+
+  <!-- Pantalla de entrada: el sobre -->
+  <div id="intro" class="intro" role="dialog" aria-label="Carta sorpresa">
+    <p class="intro__label">Tienes una carta</p>
+    <button class="envelope" id="envelope" aria-label="Abrir la carta">
+      <span class="envelope__back"></span>
+      <span class="envelope__paper">
+        <span class="envelope__paper-text">Para <span data-name></span></span>
+      </span>
+      <span class="envelope__front"></span>
+      <span class="envelope__flap"></span>
+      <span class="envelope__seal">❤</span>
+    </button>
+    <p class="intro__hint">Toca el sobre para abrirlo</p>
+  </div>
+
+  <main>
+    <!-- Portada -->
+    <section class="hero" id="inicio">
+      <p class="hero__kicker reveal">Feliz aniversario, <span data-name></span></p>
+      <h1 class="hero__title reveal"><span class="hero__num">3</span> años</h1>
+      <p class="hero__sub reveal">de ti, de mí, de nosotros</p>
+      <a href="#contador" class="hero__scroll" aria-label="Bajar">
+        <span></span>
+      </a>
+    </section>
+
+    <!-- Contador en directo -->
+    <section class="section counter" id="contador">
+      <h2 class="section__title reveal">Llevamos juntos</h2>
+      <div class="counter__grid reveal">
+        <div class="counter__item"><span class="counter__value" id="c-days">0</span><span class="counter__label">días</span></div>
+        <div class="counter__item"><span class="counter__value" id="c-hours">0</span><span class="counter__label">horas</span></div>
+        <div class="counter__item"><span class="counter__value" id="c-mins">0</span><span class="counter__label">minutos</span></div>
+        <div class="counter__item"><span class="counter__value" id="c-secs">0</span><span class="counter__label">segundos</span></div>
+      </div>
+      <p class="counter__since reveal">desde el <span id="since-date"></span>, y sumando</p>
+    </section>
+
+    <!-- Galería -->
+    <section class="section gallery" id="fotos">
+      <h2 class="section__title reveal">Nuestros momentos</h2>
+      <p class="section__lead reveal">Toca cualquier foto para verla en grande</p>
+      <div class="gallery__grid" id="gallery"></div>
+    </section>
+
+    <!-- La carta -->
+    <section class="section letter" id="carta">
+      <div class="letter__paper reveal">
+        <p class="letter__greeting">Para <span data-name></span>,</p>
+        <div class="letter__body" id="letter-body" aria-live="polite"></div>
+        <p class="letter__sign">Tuyo siempre,<br><span>Miguel</span></p>
+      </div>
+    </section>
+
+    <!-- 3 años en números -->
+    <section class="section stats" id="numeros">
+      <h2 class="section__title reveal">3 años en números</h2>
+      <div class="stats__grid">
+        <div class="stat reveal"><span class="stat__value" id="s-months">36</span><span class="stat__label">meses</span></div>
+        <div class="stat reveal"><span class="stat__value" id="s-weeks">156</span><span class="stat__label">semanas</span></div>
+        <div class="stat reveal"><span class="stat__value stat__value--long" id="s-heartbeats">0</span><span class="stat__label">latidos pensando en ti (más o menos)</span></div>
+        <div class="stat reveal"><span class="stat__value">∞</span><span class="stat__label">ganas de seguir</span></div>
+      </div>
+    </section>
+
+    <!-- Próxima aventura -->
+    <section class="section trip" id="viaje">
+      <h2 class="section__title reveal">Nuestra próxima aventura</h2>
+      <div class="trip__route reveal">
+        <span>Verona</span><i>✦</i><span>Gardaland</span><i>✦</i><span>Bolzano</span>
+      </div>
+      <p class="trip__countdown reveal" id="trip-countdown"></p>
+    </section>
+
+    <!-- Final -->
+    <section class="section final" id="final">
+      <p class="final__text reveal">Y lo que nos queda…</p>
+      <button class="final__btn reveal" id="love-btn">Pulsa aquí ❤</button>
+      <p class="final__answer" id="love-answer" hidden>Te quiero. Hoy, mañana y todos los días que vengan.</p>
+    </section>
+  </main>
+
+  <footer class="footer">Hecho a mano por Miguel, para <span data-name></span></footer>
+
+  <!-- Visor de fotos a pantalla completa -->
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lightbox__close" id="lb-close" aria-label="Cerrar">×</button>
+    <button class="lightbox__nav lightbox__nav--prev" id="lb-prev" aria-label="Anterior">‹</button>
+    <figure class="lightbox__figure">
+      <img id="lb-img" src="" alt="">
+      <figcaption id="lb-caption"></figcaption>
+    </figure>
+    <button class="lightbox__nav lightbox__nav--next" id="lb-next" aria-label="Siguiente">›</button>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
