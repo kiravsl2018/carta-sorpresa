@@ -273,22 +273,90 @@ main, .footer { position: relative; z-index: 1; }
 }
 .counter__since { font-family: var(--serif); font-style: italic; font-size: 1.15rem; color: #8a5a66; }
 
-/* ===== Galería tipo polaroid ===== */
-.gallery__grid {
-  columns: 3 260px;
-  column-gap: 1.5rem;
+/* ===========================
+   La carta con fotos
+   =========================== */
+.letter {
+  position: relative;
+  padding: clamp(2rem, 6vw, 5rem) clamp(.75rem, 3vw, 1.5rem);
 }
+
+.letter__paper {
+  max-width: 920px;
+  margin: 0 auto;
+  background: var(--paper);
+  border-radius: 6px;
+  box-shadow: var(--shadow);
+  padding: clamp(2rem, 6vw, 4.5rem) clamp(1.4rem, 6vw, 4.5rem);
+  position: relative;
+}
+/* Línea de margen de cuaderno */
+.letter__paper::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: clamp(.7rem, 3vw, 2.2rem);
+  border-left: 1px solid rgba(201, 164, 102, .45);
+}
+
+.letter__greeting,
+.letter__sign {
+  font-family: var(--script);
+  color: var(--wine);
+}
+.letter__greeting { font-size: clamp(2rem, 7vw, 2.8rem); margin-bottom: 1.25rem; }
+
+.letter__intro,
+.letter__text,
+.letter__closing {
+  font-family: var(--serif);
+  font-size: clamp(1.2rem, 3.8vw, 1.4rem);
+  line-height: 1.75;
+  color: var(--ink);
+  white-space: pre-line;
+}
+
+/* Efecto máquina de escribir sin que salte el texto */
+.letter__intro { position: relative; }
+.letter__intro .ghost { color: transparent; }
+.letter__intro.typing .typed::after {
+  content: "|";
+  color: var(--wine);
+  animation: blink .8s step-end infinite;
+}
+
+/* Cada foto con su párrafo */
+.letter__entries { margin: clamp(2.5rem, 6vw, 4rem) 0; }
+
+.entry {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  margin-bottom: clamp(3rem, 8vw, 5rem);
+}
+.entry:nth-child(even) { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.entry:nth-child(even) .entry__photo { order: 2; }
+
+.entry__body { transition-delay: .15s; }
+
+.entry__heading {
+  font-family: var(--script);
+  font-size: clamp(1.6rem, 5vw, 2.1rem);
+  color: var(--wine);
+  line-height: 1.2;
+  margin-bottom: .6rem;
+}
+
 .polaroid {
-  break-inside: avoid;
-  display: inline-block;
-  width: 100%;
-  margin-bottom: 1.75rem;
+  margin: 0;
   padding: .7rem .7rem 0;
   background: #fff;
   border-radius: 4px;
   box-shadow: var(--shadow);
   transform: rotate(var(--rot, 0deg));
-  transition: transform .4s ease, box-shadow .4s ease, opacity .9s ease;
+  transition: transform .4s ease, box-shadow .4s ease;
   cursor: zoom-in;
 }
 .polaroid:hover,
@@ -305,54 +373,15 @@ main, .footer { position: relative; z-index: 1; }
 }
 .polaroid figcaption {
   font-family: var(--script);
-  font-size: 1.3rem;
+  font-size: 1.2rem;
   color: var(--ink);
-  padding: .55rem .25rem .8rem;
+  text-align: center;
+  padding: .5rem .25rem .75rem;
 }
 
-/* ===== Carta ===== */
-.letter__paper {
-  max-width: 640px;
-  margin: 0 auto;
-  text-align: left;
-  background:
-    repeating-linear-gradient(transparent 0 31px, rgba(231, 163, 177, .35) 31px 32px),
-    var(--paper);
-  padding: 2.5rem clamp(1.5rem, 5vw, 3rem);
-  border-radius: 6px;
-  box-shadow: var(--shadow);
-  position: relative;
-}
-.letter__paper::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: clamp(1rem, 3.5vw, 2rem);
-  border-left: 1px solid rgba(201, 164, 102, .5);
-}
-.letter__greeting,
-.letter__sign {
-  font-family: var(--script);
-  font-size: 1.7rem;
-  color: var(--wine);
-}
-.letter__body {
-  font-family: var(--serif);
-  font-size: clamp(1.15rem, 3.6vw, 1.3rem);
-  line-height: 32px;
-  margin: 1rem 0 1.5rem;
-  min-height: 12rem;
-  white-space: pre-line;
-}
-.letter__body.typing::after {
-  content: "|";
-  margin-left: 2px;
-  color: var(--wine);
-  animation: blink .8s step-end infinite;
-}
-.letter__sign { text-align: right; line-height: 1.3; }
-.letter__sign span { font-size: 2.2rem; }
+.letter__closing { margin-bottom: 2rem; }
+.letter__sign { text-align: right; font-size: 1.8rem; line-height: 1.3; }
+.letter__sign span { font-size: 2.4rem; }
 
 /* ===== Números ===== */
 .stats__grid {
@@ -516,9 +545,9 @@ main, .footer { position: relative; z-index: 1; }
    Móvil
    =========================== */
 @media (max-width: 600px) {
-  .gallery__grid { columns: 2 140px; column-gap: .9rem; }
-  .polaroid { padding: .45rem .45rem 0; margin-bottom: 1.1rem; }
-  .polaroid figcaption { font-size: 1.05rem; padding: .4rem .1rem .55rem; }
+  .entry, .entry:nth-child(even) { grid-template-columns: 1fr; gap: 1.25rem; }
+  .entry:nth-child(even) .entry__photo { order: 0; }
+  .polaroid { width: 88%; margin: 0 auto; }
   .lightbox__nav { top: auto; bottom: 1.25rem; transform: none; }
   .lightbox__nav--prev { left: calc(50% - 70px); }
   .lightbox__nav--next { right: calc(50% - 70px); }

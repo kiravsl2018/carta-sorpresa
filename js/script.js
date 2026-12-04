@@ -11,25 +11,63 @@ const CONFIG = {
   viaje: new Date("2027-01-02T00:00:00+01:00"),
   viajeFin: new Date("2027-01-06T00:00:00+01:00"),
 
+  // Primer párrafo de la carta (se escribe solo, letra a letra)
+  intro: `Hace tres años, un 3 de diciembre a las 20:23, empezó lo mejor que me ha pasado.
+
+Una carta normal se me quedaba corta, así que te he hecho esta. Con fotos, como tiene que ser.`,
+
+  // Cada foto va con su título, su párrafo y su pie de foto
   fotos: [
-    { src: "img/07-selfie.jpg",  texto: "Tú y yo" },
-    { src: "img/02-manos.jpg",   texto: "De la mano, siempre" },
-    { src: "img/01-terraza.jpg", texto: "Esa mirada que me sigue enamorando" },
-    { src: "img/06-feria.jpg",   texto: "Nuestras noches de feria" },
-    { src: "img/05-beso.jpg",    texto: "Mi sitio favorito" },
-    { src: "img/04-cocina.jpg",  texto: "Aunque te escondas, te veo" },
-    { src: "img/03-vaquera.jpg", texto: "La vaquera más bonita del oeste (versión mini)" }
+    {
+      src: "img/03-vaquera.jpg",
+      titulo: "Antes de conocerte",
+      texto: "Empiezo por aquí porque esta foto me puede. Mírate: con esa cara de saber exactamente lo que quieres. Esa niña no tenía ni idea de que un día iba a robarle el corazón a alguien, pero ya apuntaba maneras.",
+      pie: "La vaquera más bonita del oeste"
+    },
+    {
+      src: "img/07-selfie.jpg",
+      titulo: "Tú y yo",
+      texto: "Y luego llegaste tú, la de ahora. No hace falta nada más que esto: estar a tu lado, hacer el tonto con el móvil y sonreír sin saber muy bien por qué.",
+      pie: "Así de simple"
+    },
+    {
+      src: "img/02-manos.jpg",
+      titulo: "De la mano",
+      texto: "Me encanta cogerte de la mano. En la calle, en una terraza o en el sofá. Es lo más pequeño del mundo y a la vez lo que más tranquilo me deja. Si alguna vez dudas, mira esta foto: ahí estoy, agarrándote fuerte.",
+      pie: "Siempre"
+    },
+    {
+      src: "img/01-terraza.jpg",
+      titulo: "Esa mirada",
+      texto: "No sé qué estabas pensando aquí, pero esa mirada me tiene enganchado desde hace tres años. Podría pasarme horas mirándote mientras tú miras a otro lado.",
+      pie: "Mi vista favorita"
+    },
+    {
+      src: "img/06-feria.jpg",
+      titulo: "Nuestras noches",
+      texto: "Noches de feria, con el ruido, la gente y la música a tope… y yo solo pendiente de ti. Que se pare todo alrededor, que a mí me da igual.",
+      pie: "Tú y nadie más"
+    },
+    {
+      src: "img/05-beso.jpg",
+      titulo: "Mi sitio favorito",
+      texto: "Da igual el día que haya tenido: llegas tú, me das uno de estos y se me olvida todo. Tus besos son mi sitio favorito del mundo.",
+      pie: "Aquí me quedo"
+    },
+    {
+      src: "img/04-cocina.jpg",
+      titulo: "Y también así",
+      texto: "Y también te quiero así: con la capucha puesta, la taza en la mano y tapándote la cara porque no quieres foto. La Paola de andar por casa es mi favorita, que lo sepas.",
+      pie: "Aunque te escondas, te veo"
+    }
   ],
 
-  carta: `Hace tres años, un 3 de diciembre a las 20:23, empezó lo mejor que me ha pasado.
-
-Desde entonces han pasado muchos días, muchas risas, algún que otro enfado y un montón de momentos que guardo como si fueran oro. Contigo todo es más fácil, incluso lo difícil.
-
-Gracias por aguantarme, por cuidarme y por ser mi casa aunque estemos lejos. Gracias por cada abrazo, por cada "¿has comido?" y por cada plan improvisado.
+  // Último párrafo, antes de la firma
+  cierre: `Gracias por estos tres años. Por aguantarme, por cuidarme, por cada abrazo y por cada plan improvisado. Contigo todo es más fácil, incluso lo difícil.
 
 No sé qué nos traerá el futuro, pero sé que lo quiero contigo.
 
-Feliz aniversario, mi amor. Por muchos años más.`
+Feliz aniversario, mi niña bonita. Por muchos años más.`
 };
 
 /* ---------- Nombre en todos los sitios ---------- */
@@ -182,21 +220,35 @@ updateTrip();
 setInterval(updateTrip, 60000);
 
 /* ===========================
-   5. Galería + visor
+   5. La carta: intro, fotos con su párrafo y cierre
    =========================== */
-const gallery = $("gallery");
+const entries = $("entries");
+const escapeHTML = t => t.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
 CONFIG.fotos.forEach((foto, i) => {
-  const fig = document.createElement("figure");
-  fig.className = "polaroid reveal";
-  fig.tabIndex = 0;
-  fig.style.setProperty("--rot", `${(i % 2 ? 1 : -1) * (1 + Math.random() * 2.5)}deg`);
-  fig.style.transitionDelay = `${(i % 3) * 0.08}s`;
-  fig.innerHTML = `<img src="${foto.src}" alt="${foto.texto}" loading="lazy"><figcaption>${foto.texto}</figcaption>`;
+  const entry = document.createElement("div");
+  entry.className = "entry";
+  const rot = (i % 2 ? 1 : -1) * (1.5 + Math.random() * 2);
+  entry.innerHTML = `
+    <div class="entry__photo reveal">
+      <figure class="polaroid" tabindex="0" style="--rot:${rot}deg" aria-label="Ver foto en grande">
+        <img src="${foto.src}" alt="${escapeHTML(foto.pie)}" loading="lazy">
+        <figcaption>${escapeHTML(foto.pie)}</figcaption>
+      </figure>
+    </div>
+    <div class="entry__body reveal">
+      <h3 class="entry__heading">${escapeHTML(foto.titulo)}</h3>
+      <p class="letter__text">${escapeHTML(foto.texto)}</p>
+    </div>`;
+  const fig = entry.querySelector(".polaroid");
   fig.addEventListener("click", () => openLightbox(i));
   fig.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLightbox(i); } });
-  gallery.appendChild(fig);
+  entries.appendChild(entry);
 });
 
+$("letter-closing").textContent = CONFIG.cierre;
+
+/* Visor de fotos a pantalla completa */
 const lb = $("lightbox");
 const lbImg = $("lb-img");
 const lbCaption = $("lb-caption");
@@ -205,8 +257,8 @@ let current = 0;
 function showPhoto(i) {
   current = (i + CONFIG.fotos.length) % CONFIG.fotos.length;
   lbImg.src = CONFIG.fotos[current].src;
-  lbImg.alt = CONFIG.fotos[current].texto;
-  lbCaption.textContent = CONFIG.fotos[current].texto;
+  lbImg.alt = CONFIG.fotos[current].pie;
+  lbCaption.textContent = CONFIG.fotos[current].pie;
 }
 function openLightbox(i) {
   showPhoto(i);
@@ -242,25 +294,32 @@ lb.addEventListener("touchend", e => {
 });
 
 /* ===========================
-   6. Carta que se escribe sola
+   6. Primer párrafo que se escribe solo
+   (el texto completo ya ocupa su sitio, así la página no salta)
    =========================== */
-const letterBody = $("letter-body");
+const intro_p = $("letter-intro");
+intro_p.innerHTML = `<span class="typed"></span><span class="ghost"></span>`;
+const typed = intro_p.querySelector(".typed");
+const ghost = intro_p.querySelector(".ghost");
+ghost.textContent = CONFIG.intro;
 let letterStarted = false;
 
 function typeLetter() {
   if (letterStarted) return;
   letterStarted = true;
-  const text = CONFIG.carta;
-  if (reduceMotion) { letterBody.textContent = text; return; }
-  letterBody.classList.add("typing");
+  const text = CONFIG.intro;
+  if (reduceMotion) { typed.textContent = text; ghost.textContent = ""; return; }
+  intro_p.classList.add("typing");
   let i = 0;
   (function step() {
-    letterBody.textContent = text.slice(0, ++i);
+    i++;
+    typed.textContent = text.slice(0, i);
+    ghost.textContent = text.slice(i);
     if (i < text.length) {
       const ch = text[i - 1];
-      setTimeout(step, ch === "\n" ? 380 : ".,".includes(ch) ? 180 : 28);
+      setTimeout(step, ch === "\n" ? 350 : ".,:".includes(ch) ? 170 : 32);
     } else {
-      letterBody.classList.remove("typing");
+      intro_p.classList.remove("typing");
     }
   })();
 }
@@ -272,10 +331,10 @@ const observer = new IntersectionObserver(entries => {
   entries.forEach(entry => {
     if (!entry.isIntersecting) return;
     entry.target.classList.add("is-visible");
-    if (entry.target.classList.contains("letter__paper")) typeLetter();
+    if (entry.target === intro_p) setTimeout(typeLetter, 500);
     observer.unobserve(entry.target);
   });
-}, { threshold: 0.2 });
+}, { threshold: 0.15 });
 
 function revealVisible() {
   document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
