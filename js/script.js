@@ -14,38 +14,38 @@ const CONFIG = {
   // Primer párrafo de la carta (se escribe solo, letra a letra)
   intro: `Hace tres años, un 3 de diciembre a las 20:23, empezó lo mejor que me ha pasado.
 
-Una carta normal se me quedaba corta, así que te he hecho esta. Con fotos, como tiene que ser.`,
+Una carta normal se me quedaba corta, así que te he hecho esta un poquito más especial.`,
 
   // Cada foto va con su título, su párrafo y su pie de foto
   fotos: [
     {
       src: "img/03-vaquera.jpg",
       titulo: "Antes de conocerte",
-      texto: "Empiezo por aquí porque esta foto me puede. Mírate: con esa cara de saber exactamente lo que quieres. Esa niña no tenía ni idea de que un día iba a robarle el corazón a alguien, pero ya apuntaba maneras.",
+      texto: "Empiezo por aquí porque esta foto me puede. Ver como ese lado coqueto, esa sonrisita, esa mirada pícara no se han ido después de tantísimos años me encanta de tí, porque nunca sé que tontería vas a soltar que nadie se espere. Esa forma única tuya de sonreír y que hasta el día mas oscuro se vuelva azul me tiene enamorado. Y nunca me voy a cansar de eso.",
       pie: "La vaquera más bonita del oeste"
     },
     {
       src: "img/07-selfie.jpg",
       titulo: "Tú y yo",
-      texto: "Y luego llegaste tú, la de ahora. No hace falta nada más que esto: estar a tu lado, hacer el tonto con el móvil y sonreír sin saber muy bien por qué.",
+      texto: "Y luego llegaste tú, la de ahora. No necesito nada más que esto: estar a tu lado, hacer el tonto, sonreír, y sin saber muy bien por qué, enamorarme cada día más por tí.",
       pie: "Así de simple"
     },
     {
       src: "img/02-manos.jpg",
-      titulo: "De la mano",
-      texto: "Me encanta cogerte de la mano. En la calle, en una terraza o en el sofá. Es lo más pequeño del mundo y a la vez lo que más tranquilo me deja. Si alguna vez dudas, mira esta foto: ahí estoy, agarrándote fuerte.",
+      titulo: "De copeteoo",
+      texto: "Me encanta cogerte de la mano. En la calle, en una terraza o en el sofá. Es lo más pequeño del mundo y a la vez lo que más tranquilo me deja. Si alguna vez dudas, mira esta foto y le dices: Red Label con Coca-Cola porfavor.",
       pie: "Siempre"
     },
     {
       src: "img/01-terraza.jpg",
       titulo: "Esa mirada",
-      texto: "No sé qué estabas pensando aquí, pero esa mirada me tiene enganchado desde hace tres años. Podría pasarme horas mirándote mientras tú miras a otro lado.",
+      texto: "Que te digo mi vida, tu y tu gusto porque te hagan fotos. Se nota en tu mirada que estabas super comoda jeje. Pero bueno que le hacemos yo te he comprado asi y tengo la fe de que nos hagamos mas fotitos, que no veas la que he liado para hacerte esta cartita xdd",
       pie: "Mi vista favorita"
     },
     {
       src: "img/06-feria.jpg",
       titulo: "Nuestras noches",
-      texto: "Noches de feria, con el ruido, la gente y la música a tope… y yo solo pendiente de ti. Que se pare todo alrededor, que a mí me da igual.",
+      texto: "Es una foto simple. Tu, yo, un besico, pero cada vez que la veo o me acuerdo del momento, me hace recordar los momentos preciosos que hemos pasado durante estos 3 años.",
       pie: "Tú y nadie más"
     },
     {
@@ -56,8 +56,8 @@ Una carta normal se me quedaba corta, así que te he hecho esta. Con fotos, como
     },
     {
       src: "img/04-cocina.jpg",
-      titulo: "Y también así",
-      texto: "Y también te quiero así: con la capucha puesta, la taza en la mano y tapándote la cara porque no quieres foto. La Paola de andar por casa es mi favorita, que lo sepas.",
+      titulo: "Tú siendo tú",
+      texto: "También te quiero asi: con la capucha puesta, la taza en la mano y tapándote la cara porque no quieres foto. La Paola de andar por casa es mi favorita, que lo sepas. Y la Paola vergonzosa es la mejor, eres una persona muuy grande pero cuando te pones vergonzosa-graciosa te vuelves super diminuta y me pareces la cosa mas mona del mundo entero",
       pie: "Aunque te escondas, te veo"
     }
   ],
@@ -65,9 +65,12 @@ Una carta normal se me quedaba corta, así que te he hecho esta. Con fotos, como
   // Último párrafo, antes de la firma
   cierre: `Gracias por estos tres años. Por aguantarme, por cuidarme, por cada abrazo y por cada plan improvisado. Contigo todo es más fácil, incluso lo difícil.
 
+Parte mala de la carta: Siento mucho ser tan pesado, intenso, repetitivo, agonbiante, repelente, mal hablado, y un largo etc de cosas que hago regular, se que soy el unico capaz de sacarte de las casillas pero bueno que yo me esfuerzo en no hacerlo ehh, que tampoco es todo malo jo.
+Que eso, que te amo que te adoro, que lo siento por ser como soy y te juro que voy a cambiar por ti mi amor, por una vida entera contigo.
+
 No sé qué nos traerá el futuro, pero sé que lo quiero contigo.
 
-Feliz aniversario, mi niña bonita. Por muchos años más.`
+Feliz aniversario al amor de mi vida. Por muchos años más.`
 };
 
 /* ---------- Nombre en todos los sitios ---------- */
